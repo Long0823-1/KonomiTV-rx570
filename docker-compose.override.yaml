@@ -1,0 +1,7 @@
+# Override for the RX 570 build. The name docker-compose.override.yaml is
+# loaded automatically by every `docker compose` run in this directory
+# (including GUI tools such as Dockge), so the image swap cannot be
+# forgotten. The base file's service is named "konomitv" (lowercase).
+services:
+  konomitv:
+    image: konomitv-rx570:vaapi

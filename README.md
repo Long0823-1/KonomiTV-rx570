@@ -22,17 +22,18 @@ sudo ./install.sh
 ```
 
 インストーラーがビルド、compose 上書きの配置、/etc/hosts への
-`*.local.konomi.tv` 登録、UFW の 7000/tcp 許可、2ファイルでの起動と
-検証まで行う。冪等なので再実行可。手動で行う場合は Dockerfile で
-`docker build -t konomitv-rx570:vaapi .` し、compose 上書きを本体側に
-置いて必ず2ファイルで起動する。
+`*.local.konomi.tv` 登録、UFW の 7000/tcp 許可、起動と検証まで行う。
+冪等なので再実行可。上書きは `docker-compose.override.yaml` という
+自動で読み込まれる名前で置くため、Dockge などの GUI から起動しても
+特別イメージが使われる。手動で行う場合も、Dockerfile で
+`docker build -t konomitv-rx570:vaapi .` し、上書きを本体側に置けば
+あとは普通に `docker compose up -d` でよい。
 
 ## 注意
 
-- **KonomiTV のアップデート直後は要注意。** アップデータが
-  `konomitv:latest` だけでコンテナを再作成すると起動しなくなる。
-  その場合はこのイメージを新しい `konomitv:latest` からビルドし直し、
-  2ファイルで起動し直す。
+- **KonomiTV のアップデート直後は要注意。** アップデータが上書きファイルを
+  消してコンテナを再作成すると、素のイメージで起動して失敗する。
+  その場合はインストーラーを再実行すれば直る。
 - 2026-12-05 時点の実績: 本番は 2026-11-27 時点の本体ベースで稼働中。
   0.14.1 の `konomitv:latest` にラッパーを被せたイメージは、現物では
   VCEEncC 検証を通らず未採用 (原因未調査)。
