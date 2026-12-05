@@ -9,10 +9,12 @@
 #   2. scales anamorphic outputs (e.g. 1440x1080 + --dar 16:9) to square
 #      pixels (1920x1080), because the web player ignores SAR and would
 #      otherwise show the picture squeezed to 4:3.
-FROM konomitv:latest
+# Safe to build on an already-wrapped base: the real binary is kept.
+ARG BASE_IMAGE=konomitv:latest
+FROM ${BASE_IMAGE}
 COPY wrap.sh /tmp/wrap.sh
 RUN cd /code/server/thirdparty/VCEEncC \
- && mv VCEEncC.elf VCEEncC-real.elf \
+ && if [ ! -f VCEEncC-real.elf ]; then mv VCEEncC.elf VCEEncC-real.elf; fi \
  && cp /tmp/wrap.sh VCEEncC.elf \
  && chmod 755 VCEEncC.elf \
  && rm /tmp/wrap.sh

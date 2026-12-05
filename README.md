@@ -13,17 +13,19 @@ KonomiTV を AMD Radeon RX 570 (Polaris) で動かすための特別ビルド。
      (1920x1080) に変換する。Web プレイヤーが SAR を無視して 4:3 に
      潰れて見えるため。
 
-## 再設定手順
+## 再設定手順 (インストーラー)
 
 ```sh
-# 1. KonomiTV 本体を用意する (/opt/KonomiTV に docker-compose.yaml がある状態)
-# 2. このリポジトリの Dockerfile で特別イメージをビルド
-docker build -t konomitv-rx570:vaapi .
-# 3. 上書き用 compose を本体側に置き、必ず2ファイルで起動する
-cp docker-compose.rx570.yaml /opt/KonomiTV/
-cd /opt/KonomiTV
-docker compose -f docker-compose.yaml -f docker-compose.rx570.yaml up -d
+git clone https://github.com/Long0823-1/KonomiTV-rx570
+cd KonomiTV-rx570
+sudo ./install.sh
 ```
+
+インストーラーがビルド、compose 上書きの配置、/etc/hosts への
+`*.local.konomi.tv` 登録、UFW の 7000/tcp 許可、2ファイルでの起動と
+検証まで行う。冪等なので再実行可。手動で行う場合は Dockerfile で
+`docker build -t konomitv-rx570:vaapi .` し、compose 上書きを本体側に
+置いて必ず2ファイルで起動する。
 
 ## 注意
 
