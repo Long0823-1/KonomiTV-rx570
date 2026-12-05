@@ -1,7 +1,8 @@
 # Override for the RX 570 build. Always start KonomiTV with BOTH files:
 #   docker compose -f docker-compose.yaml -f docker-compose.rx570.yaml up -d
-# Starting with docker-compose.yaml alone uses konomitv:latest, whose
-# VCEEncC cannot run on the RX 570, and the server will refuse to start.
+# The base file's service is named "konomitv" (lowercase); this override
+# only swaps its image. Starting with docker-compose.yaml alone uses the
+# stock image, whose VCEEncC cannot run on the RX 570.
 services:
-  KonomiTV:
+  konomitv:
     image: konomitv-rx570:vaapi
